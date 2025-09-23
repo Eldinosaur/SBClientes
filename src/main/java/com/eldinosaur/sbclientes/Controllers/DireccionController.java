@@ -22,9 +22,9 @@ public class DireccionController {
         return direccionService.obtenerDirecciones(idCliente);
     }
 
-    @PostMapping
-    public String crearDireccion(@RequestBody DireccionDTO direccionDTO) {
-        direccionService.registrarDireccion( direccionDTO);
+    @PostMapping("/agregardireccion/{idCliente}")
+    public String crearDireccion(@PathVariable int idCliente,@RequestBody  DireccionDTO direccionDTO) {
+        direccionService.registrarDireccion(idCliente,direccionDTO);
         return "Creado Exitosamente";
     }
 

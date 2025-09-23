@@ -60,7 +60,7 @@ public class ClienteServiceImplementation implements ClienteService {
                 && clienteRepository.existsByNumeroIdentificacion(clienteDTO.getNumeroIdentificacion())) {
             throw new RuntimeException("Numero de identificacion existente en el sistema");
         }
-        
+
         cliente.setTipoIdentificacion(clienteDTO.getTipoIdentificacion());
         cliente.setNumeroIdentificacion(clienteDTO.getNumeroIdentificacion());
         cliente.setNombreCliente(clienteDTO.getNombreCliente());
