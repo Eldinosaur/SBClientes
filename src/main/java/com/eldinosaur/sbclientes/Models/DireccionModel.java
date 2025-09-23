@@ -16,6 +16,7 @@ public class DireccionModel {
     private int idDireccion;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_cliente", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private ClienteModel idCliente;
     @Column(name = "provincia")
     private String provincia;

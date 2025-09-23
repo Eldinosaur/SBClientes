@@ -1,7 +1,7 @@
 package com.eldinosaur.sbclientes.Services.Implementacion;
 
+
 import com.eldinosaur.sbclientes.DTO.DireccionDTO;
-import com.eldinosaur.sbclientes.DTO.DireccionResponseDTO;
 import com.eldinosaur.sbclientes.Models.ClienteModel;
 import com.eldinosaur.sbclientes.Models.DireccionModel;
 import com.eldinosaur.sbclientes.Repository.ClienteRepository;
@@ -10,6 +10,7 @@ import com.eldinosaur.sbclientes.Services.DireccionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -35,7 +36,7 @@ public class DireccionServiceImplementation implements DireccionService {
     }
 
     @Override
-    public List<DireccionResponseDTO> obtenerDirecciones(int clienteID) {
-        return List.of();
+    public List<DireccionModel> obtenerDirecciones(int idCliente) {
+        return direccionRepository.findByIdCliente_IdCliente(idCliente);
     }
 }
