@@ -1,11 +1,31 @@
 package com.eldinosaur.sbclientes.Controllers;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.eldinosaur.sbclientes.DTO.*;
+import com.eldinosaur.sbclientes.Services.DireccionService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/direcciones")
 public class DireccionController {
+
+    DireccionService direccionService;
+
+    public DireccionController(DireccionService direccionService) {
+        this.direccionService = direccionService;
+    }
+
+    @GetMapping
+    public List<DireccionResponseDTO> obtenerDirecciones(@PathVariable Integer idCliente) {
+        return direccionService.obtenerDirecciones(idCliente);
+    }
+
+    @PostMapping
+    public String crearDireccion(@RequestBody DireccionDTO direccionDTO) {
+        direccionService.registrarDireccion( direccionDTO);
+        return "Creado Exitosamente";
+    }
 
 }

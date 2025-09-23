@@ -1,7 +1,6 @@
 package com.eldinosaur.sbclientes.Controllers;
 
 import com.eldinosaur.sbclientes.DTO.ClienteResponseDTO;
-import com.eldinosaur.sbclientes.Models.ClienteModel;
 import com.eldinosaur.sbclientes.Services.ClienteService;
 import org.springframework.web.bind.annotation.*;
 
