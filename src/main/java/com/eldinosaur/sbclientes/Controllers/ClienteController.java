@@ -16,15 +16,9 @@ public class ClienteController {
         this.clienteService = clienteService;
     }
 
-    @GetMapping("/obtenercliente/{ID}")
-    public ClienteResponseDTO obtenerCliente(@PathVariable("ID") int ID) {
-        return clienteService.obtenerCliente(ID);
-
-    }
-
-    @GetMapping("/obtenerclientes")
-    public List<ClienteResponseDTO> obtenerClientes() {
-        return clienteService.obtenerClientesMatriz();
+    @GetMapping("/obtenerclientes/{termino}")
+    public List<ClienteResponseDTO> obtenerClientes(@PathVariable String termino) {
+        return clienteService.obtenerClientesMatriz(termino);
 
     }
 

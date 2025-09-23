@@ -4,18 +4,16 @@ import com.eldinosaur.sbclientes.DTO.DireccionDTO;
 import com.eldinosaur.sbclientes.DTO.DireccionResponseDTO;
 import com.eldinosaur.sbclientes.Repository.DireccionRepository;
 import com.eldinosaur.sbclientes.Services.DireccionService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class DireccionServiceImplementation implements DireccionService {
 
     private final DireccionRepository direccionRepository;
-
-    public DireccionServiceImplementation(DireccionRepository direccionRepository) {
-        this.direccionRepository = direccionRepository;
-    }
 
     @Override
     public String registrarDireccion(DireccionDTO direccionDTO) {

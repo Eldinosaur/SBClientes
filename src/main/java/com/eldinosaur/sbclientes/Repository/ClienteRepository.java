@@ -16,7 +16,13 @@ public interface ClienteRepository  extends JpaRepository<ClienteModel,Integer> 
             "d.provincia, d.ciudad, d.direccion) " +
             "FROM ClienteModel c " +
             "JOIN c.direcciones d " +
-            "WHERE d.matriz = true")
-    List<ClienteResponseDTO> findClientesConDireccionMatriz();
+            "WHERE (LOWER(c.numeroIdentificacion) " +
+            "LIKE LOWER(CONCAT('%', :termino, '%')) " +
+            "or LOWER(c.nombreCliente)" +
+            "LIKE LOWER(CONCAT('%', :termino, '%'))" +
+            "or LOWER(c.apellidoCliente)" +
+            "LIKE LOWER(CONCAT('%', :termino, '%')))" +
+            "and d.matriz = true")
+    List<ClienteResponseDTO> findClientesConDireccionMatriz(String termino);
 
 }

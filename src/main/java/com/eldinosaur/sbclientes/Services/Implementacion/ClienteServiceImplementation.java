@@ -5,17 +5,20 @@ import com.eldinosaur.sbclientes.Models.DireccionModel;
 import com.eldinosaur.sbclientes.Repository.ClienteRepository;
 import com.eldinosaur.sbclientes.Services.ClienteService;
 import com.eldinosaur.sbclientes.Models.ClienteModel;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ClienteServiceImplementation implements ClienteService {
 
     private final ClienteRepository clienteRepository;
 
-    public ClienteServiceImplementation(ClienteRepository clienteRepository) {
-        this.clienteRepository = clienteRepository;
+    @Override
+    public List<ClienteResponseDTO> obtenerClientesMatriz(String termino) {
+        return clienteRepository.findClientesConDireccionMatriz(termino);
     }
 
     @Override
@@ -46,7 +49,16 @@ public class ClienteServiceImplementation implements ClienteService {
 
     @Override
     public String editarCliente(ClienteResponseDTO clienteDTO) {
-        ClienteModel cliente = mapToEntity(clienteDTO);
+        ClienteModel cliente = clienteRepository.findById(clienteDTO.getIdCliente())
+                .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+
+        cliente.setTipoIdentificacion(clienteDTO.getTipoIdentificacion());
+        cliente.setNumeroIdentificacion(clienteDTO.getNumeroIdentificacion());
+        cliente.setNombreCliente(clienteDTO.getNombreCliente());
+        cliente.setApellidoCliente(clienteDTO.getApellidoCliente());
+        cliente.setCorreoCliente(clienteDTO.getCorreoCliente());
+        cliente.setCelularCliente(clienteDTO.getCelularCliente());
+
         clienteRepository.save(cliente);
         return "Succes";
     }
@@ -55,29 +67,11 @@ public class ClienteServiceImplementation implements ClienteService {
     public String eliminarCliente(int ID) {
         if(clienteRepository.existsById(ID)){
             clienteRepository.deleteById(ID);
+        }else {
+            throw new RuntimeException("No se encontro el cliente");
         }
         return "Success";
     }
-
-    @Override
-    public ClienteResponseDTO obtenerCliente(int ID) {
-        ClienteModel cliente = clienteRepository.findById(ID).get();
-        return mapToDTO(cliente);
-
-    }
-
-    @Override
-    public List<ClienteResponseDTO> obtenerClientes() {
-
-        return clienteRepository.findAll().stream().map(this::mapToDTO).toList();
-
-    }
-
-    @Override
-    public List<ClienteResponseDTO> obtenerClientesMatriz() {
-        return clienteRepository.findClientesConDireccionMatriz();
-    }
-
 
     private ClienteModel mapToEntity(ClienteResponseDTO clienteDTO) {
         ClienteModel cliente = new ClienteModel();
