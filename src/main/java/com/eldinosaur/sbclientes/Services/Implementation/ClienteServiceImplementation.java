@@ -1,4 +1,4 @@
-package com.eldinosaur.sbclientes.Services.Implementacion;
+package com.eldinosaur.sbclientes.Services.Implementation;
 
 import com.eldinosaur.sbclientes.DTO.ClienteResponseDTO;
 import com.eldinosaur.sbclientes.Models.DireccionModel;
@@ -48,7 +48,7 @@ public class ClienteServiceImplementation implements ClienteService {
         cliente.setDirecciones(List.of(direccion));
 
         clienteRepository.save(cliente);
-        return "Succes";
+        return "Success";
     }
 
     @Override
@@ -69,7 +69,7 @@ public class ClienteServiceImplementation implements ClienteService {
         cliente.setCelularCliente(clienteDTO.getCelularCliente());
 
         clienteRepository.save(cliente);
-        return "Succes";
+        return "Success";
     }
 
     @Override
