@@ -1,4 +1,4 @@
-package com.eldinosaur.sbclientes;
+package com.eldinosaur.sbclientes.Services;
 
 import com.eldinosaur.sbclientes.DTO.ClienteResponseDTO;
 import com.eldinosaur.sbclientes.Models.ClienteModel;

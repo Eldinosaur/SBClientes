@@ -1,6 +1,5 @@
-package com.eldinosaur.sbclientes;
+package com.eldinosaur.sbclientes.Controllers;
 
-import com.eldinosaur.sbclientes.Controllers.ClienteController;
 import com.eldinosaur.sbclientes.DTO.ClienteResponseDTO;
 import com.eldinosaur.sbclientes.Services.ClienteService;
 import com.fasterxml.jackson.databind.ObjectMapper;

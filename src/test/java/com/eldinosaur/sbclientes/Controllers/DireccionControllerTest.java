@@ -1,6 +1,5 @@
-package com.eldinosaur.sbclientes;
+package com.eldinosaur.sbclientes.Controllers;
 
-import com.eldinosaur.sbclientes.Controllers.DireccionController;
 import com.eldinosaur.sbclientes.DTO.DireccionDTO;
 import com.eldinosaur.sbclientes.Models.DireccionModel;
 import com.eldinosaur.sbclientes.Services.DireccionService;
