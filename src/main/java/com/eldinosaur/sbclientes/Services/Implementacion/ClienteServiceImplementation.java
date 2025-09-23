@@ -23,7 +23,11 @@ public class ClienteServiceImplementation implements ClienteService {
 
     @Override
     public String crearCliente(ClienteResponseDTO clienteDTO) {
-        //Aqui va mas logica de negocio
+
+        if(clienteRepository.existsByNumeroIdentificacion(clienteDTO.getNumeroIdentificacion())) {
+            throw new RuntimeException("El cliente existe en el sistema");
+        }
+
         ClienteModel cliente = new ClienteModel();
 
         cliente.setTipoIdentificacion(clienteDTO.getTipoIdentificacion());
@@ -52,6 +56,11 @@ public class ClienteServiceImplementation implements ClienteService {
         ClienteModel cliente = clienteRepository.findById(clienteDTO.getIdCliente())
                 .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
 
+        if (!cliente.getNumeroIdentificacion().equals(clienteDTO.getNumeroIdentificacion())
+                && clienteRepository.existsByNumeroIdentificacion(clienteDTO.getNumeroIdentificacion())) {
+            throw new RuntimeException("Numero de identificacion existente en el sistema");
+        }
+        
         cliente.setTipoIdentificacion(clienteDTO.getTipoIdentificacion());
         cliente.setNumeroIdentificacion(clienteDTO.getNumeroIdentificacion());
         cliente.setNombreCliente(clienteDTO.getNombreCliente());

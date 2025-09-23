@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
+import java.util.Optional;
 
 //Repository una interfaz para evitar escribir el codigo sql a mano en operaciones basicas
 public interface ClienteRepository  extends JpaRepository<ClienteModel,Integer> {
@@ -24,5 +25,9 @@ public interface ClienteRepository  extends JpaRepository<ClienteModel,Integer> 
             "LIKE LOWER(CONCAT('%', :termino, '%')))" +
             "and d.matriz = true")
     List<ClienteResponseDTO> findClientesConDireccionMatriz(String termino);
+
+    boolean existsByNumeroIdentificacion(String numeroIdentificacion);
+
+    Optional<ClienteModel> findByNumeroIdentificacion(String numeroIdentificacion);
 
 }
